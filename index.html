@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title> Tres meses juntos yeeeeeey ✨</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ffd6e0, #ffeef5, #fff8fb);
+  color: #5a1a2c;
+  margin: 0;
+  padding: 50px;
+}
+button {
+  background: #6699ff;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+#mensaje {
+  display: none;
+  margin-top: 40px;
+  font-size: 20px;
+  line-height: 1.6;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  animation: aparecer 1s ease forwards;
+}
+@keyframes aparecer {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+.star {
+  position: fixed;
+  bottom: -20px;
+  opacity: 0;
+  animation: twinkle 0.8s ease-in-out, subir 4s linear forwards;
+}
+@keyframes twinkle {
+  0% {opacity: 0;}
+  50% {opacity: 1;}
+  100% {opacity: 0.7;}
+}
+@keyframes subir {
+  to {transform: translateY(-100vh); opacity: 0;}
+}
+</style>
+</head>
+<body>
+
+<h1> Este es mi mayor intento de programar algo, espero te guste aunque sea un poquito ✨</h1>
+<p>Haz clic en el botón para descubrir el mensaje...</p>
+<button onclick="mostrarMensaje()">Haz clic si me quieres</button>
+
+<div id="mensaje">
+Tres meses ya amoooor mío, el tiempo pasó tan rápido que parece irreal, hasta los licuados saben mejor y los sábados contigo son más divertidos.<br><br>
+Los lobos son de las pocas especies que forman parejas de por vida y trabajan en equipo para cuidar a su manada.<br><br>
+Me gusta pensar que nosotros también tenemos ese espíritu, dejamos de ser lobos solitarios y ahora reímos, compartimos y hacemos que cada día sea más especial.<br><br>
+Si así se siente este inicio, lo que viene seguro será aún mejor.<br><br>
+<b>Te quierooo, hoy y siempre siempre ;)</b>
+</div>
+
+<script>
+function mostrarMensaje() {
+  document.getElementById("mensaje").style.display = "block";
+  // Generar estrellas celestes y amarillas
+  for (let i = 0; i < 15; i++) {
+    const estrella = document.createElement("div");
+    estrella.classList.add("star");
+    // 70% celestes, 30% amarillas
+    if (Math.random() < 0.7) {
+      estrella.textContent = "✦";
+      estrella.style.color = "#66ccff"; // celeste
+      estrella.style.fontSize = (12 + Math.random() * 10) + "px";
+    } else {
+      estrella.textContent = "✨";
+      estrella.style.color = "#ffd700"; // amarillo
+      estrella.style.fontSize = (18 + Math.random() * 15) + "px";
+    }
+    estrella.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(estrella);
+    setTimeout(() => estrella.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
